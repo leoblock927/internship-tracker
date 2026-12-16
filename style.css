@@ -246,7 +246,9 @@ td .sub { color: var(--ink-soft); font-size: .82rem; }
 .lock p { color: rgba(242,242,242,.78); margin: 0 0 14px; }
 .lock ol { padding-left: 1.2rem; color: rgba(242,242,242,.78); margin: 0 0 16px; }
 .lock ol li { margin: 4px 0; }
-.lock form { display: flex; gap: 8px; }
+.lock form { display: flex; flex-wrap: wrap; gap: 8px; }
+.lock .remember { order: 9; flex-basis: 100%; display: flex; align-items: center; gap: 8px; font-size: .88rem; color: rgba(242,242,242,.78); cursor: pointer; }
+.lock .remember input { flex: none; width: 16px; height: 16px; padding: 0; margin: 0; accent-color: #fff; }
 .lock input { flex: 1; border: 1px solid rgba(255,255,255,.45); background: rgba(0,0,0,.35); color: #f2f2f2; padding: 10px 12px; }
 .lock input:focus { outline: 0; border-color: #fff; }
 .lock .btn { border-color: #fff; color: #fff; }

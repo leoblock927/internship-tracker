@@ -1,6 +1,7 @@
 // Internship Tracker. A static page that reads and writes JSON files in a private GitHub repo.
 // No data is stored on this site: everything loads through the GitHub API. The GitHub token is kept on each
-// device encrypted with your password (PBKDF2 + AES-GCM), and only decrypted in memory for the open tab.
+// device encrypted with your password (PBKDF2 + AES-GCM). If you tick "Remember me" when unlocking, the
+// decrypted token is also kept on this device so it opens without the password until you press Lock.
 'use strict';
 
 const CFG = { owner: 'leoblock927', repo: 'internship-pipeline', branch: 'main', scanWorkflow: 'daily-scan.yml', detectWorkflow: 'detect-boards.yml' };
@@ -18,6 +19,7 @@ const FILES = {
 const packetName = id => `${String(id).replace(/[^a-z0-9]+/gi, '_').slice(0, 120)}.json`;
 const ENC_KEY = 'tracker.enc.v1';        // localStorage: encrypted token
 const SESSION_KEY = 'tracker.session.v1'; // sessionStorage: token for this tab only
+const REMEMBER_KEY = 'tracker.remember.v1'; // localStorage: token kept on this device when "Remember me" is ticked
 const PREF_KEY = 'tracker.prefs.v1';
 const DEMO = new URLSearchParams(location.search).has('demo');
 
@@ -60,7 +62,7 @@ async function openToken(blob, password) {
 }
 
 const S = {
-  token: store.get(SESSION_KEY, true),
+  token: store.get(SESSION_KEY, true) || store.get(REMEMBER_KEY),
   data: {},
   view: 'pipeline',
   prefs: { pipeFilter: 'New', appFilter: 'In Progress', appSort: ['dateApplied', -1], ...loadPrefs() },
@@ -195,6 +197,7 @@ function tokenUrl() {
 function showLock(mode, msg = '') {
   S.token = '';
   store.set(SESSION_KEY, '', true);
+  store.set(REMEMBER_KEY, '');
   clearTimeout(S.polling);
   $('#app').hidden = true; $('#tabs').hidden = true; $('#lockbtn').hidden = true; $('#foot').hidden = true;
   const box = $('#lock');
@@ -206,6 +209,7 @@ function showLock(mode, msg = '') {
       <form id="lockform" data-mode="password" autocomplete="on">
         <input type="text" name="username" value="internship-tracker" autocomplete="username" hidden>
         <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required autofocus>
+        <label class="remember"><input id="remember" type="checkbox" checked> Remember me on this device</label>
         <button class="btn primary" type="submit">Unlock</button>
       </form>${err}
       <p style="margin-top:16px;font-size:.88rem"><a href="#" data-act="forget">Forget this device</a> to start over with a new token.</p>`;
@@ -215,6 +219,7 @@ function showLock(mode, msg = '') {
       <form id="lockform" data-mode="pair" autocomplete="on">
         <input type="text" name="username" value="internship-tracker" autocomplete="username" hidden>
         <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required autofocus>
+        <label class="remember"><input id="remember" type="checkbox" checked> Remember me on this device</label>
         <button class="btn primary" type="submit">Unlock</button>
       </form>${err}`;
   } else {
@@ -231,6 +236,7 @@ function showLock(mode, msg = '') {
         <input id="tok" type="password" autocomplete="off" placeholder="github_pat_..." aria-label="GitHub token" required>
         <input id="pw" type="password" autocomplete="new-password" placeholder="New password (8+ characters)" minlength="8" aria-label="New password" required>
         <input id="pw2" type="password" autocomplete="new-password" placeholder="Same password again" minlength="8" aria-label="Confirm password" required>
+        <label class="remember"><input id="remember" type="checkbox" checked> Remember me on this device</label>
         <button class="btn primary" type="submit">Save and unlock</button>
       </form>${err}`;
   }
@@ -265,6 +271,7 @@ async function onLockSubmit(form) {
     }
     S.token = token;
     store.set(SESSION_KEY, token, true);
+    store.set(REMEMBER_KEY, $('#remember')?.checked ? token : '');
     showApp();
   } catch (err) {
     const e = $('#lockerr'); e.hidden = false; e.textContent = err.message;
