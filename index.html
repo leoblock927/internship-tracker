@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#161b20">
+  <meta name="theme-color" content="#302e2e">
   <title>Internship Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=19">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Cpath d='M2 8h12M8 2v12' stroke='%23ff4f00' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&amp;family=Host+Grotesk:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232a2c30'/%3E%3Cpath d='M2 8h12M8 2v12' stroke='%23f0693f' stroke-width='1.6'/%3E%3C/svg%3E">
 </head>
 <body>
   <header class="bar">
     <div class="wrap">
-      <a class="brand" href="#pipeline"><span class="loom" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Leo Block <small>/ Internship Tracker</small></a>
+      <a class="brand" href="#pipeline">Leo Block <small>Internship Tracker</small></a>
       <nav class="tabs" id="tabs" aria-label="Views" hidden>
         <button data-view="pipeline">Pipeline<span class="count" id="c-pipeline"></span></button>
         <button data-view="applications">Applications<span class="count" id="c-applications"></span></button>
@@ -31,11 +31,10 @@
     </div>
   </header>
 
-  <div class="wrap">
-    <section id="lock" class="lock" hidden></section>
+  <section id="lock" class="lock" hidden></section>
 
     <section id="app" hidden>
-      <div class="titleblock" id="titleblock">
+      <div class="band"><div class="titleblock" id="titleblock">
         <div><div class="k">Daily scan</div><div class="v"><span class="state" id="scanstate">Loading</span></div></div>
         <div><div class="k">Last run</div><div class="v" id="lastrun">...</div></div>
         <div><div class="k">Last run found</div><div class="v" id="lastfound">...</div></div>
@@ -48,7 +47,7 @@
           <button class="btn" data-act="run-detect" title="Re-check which job boards watchlist companies use">Re-detect boards</button>
           <button class="btn" data-act="refresh" title="Reload data">Refresh</button>
         </div>
-      </div>
+      </div></div>
       <main id="view"></main>
     </section>
 
@@ -61,10 +60,9 @@
       <a href="#" data-act="change-password">Change password</a>
       <a href="#" data-act="forget">Forget this device</a>
     </footer>
-  </div>
 
   <dialog id="dlg"><form method="dialog" id="dlgform"></form></dialog>
   <div id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

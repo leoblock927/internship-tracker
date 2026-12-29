@@ -1158,8 +1158,7 @@ function toast(msg, bad = false) {
 }
 function setFoot(s) { $('#footstatus').textContent = s + (DEMO ? ' · demo data' : ''); }
 function applyTheme() {
-  if (S.prefs.theme) document.documentElement.dataset.theme = S.prefs.theme;
-  else delete document.documentElement.dataset.theme;
+  document.documentElement.dataset.theme = S.prefs.look === 'dark' ? 'dark' : 'light';
 }
 
 document.addEventListener('click', async e => {
@@ -1181,8 +1180,7 @@ document.addEventListener('input', e => {
   const s = $('#search'); if (s) { s.focus(); try { s.setSelectionRange(pos, pos); } catch { /* ignore */ } }
 });
 $('#theme').addEventListener('click', () => {
-  const dark = document.documentElement.dataset.theme !== 'light';
-  S.prefs.theme = dark ? 'light' : 'dark'; savePrefs(); applyTheme();
+  S.prefs.look = S.prefs.look === 'dark' ? 'light' : 'dark'; savePrefs(); applyTheme();
 });
 $('#lockbtn').addEventListener('click', () => lock());
 document.addEventListener('submit', e => { if (e.target.id === 'lockform') { e.preventDefault(); onLockSubmit(e.target); } });
